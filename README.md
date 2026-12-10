@@ -38,6 +38,7 @@ Every rule comes from a real rejection or a real failed upload, rewritten withou
 
 ## Table of Contents
 
+- [Use it with Claude Code](#use-it-with-claude-code)
 - [Quick Start](#quick-start)
 - [What it checks](#what-it-checks)
 - [Use it in CI](#use-it-in-ci)
@@ -45,6 +46,27 @@ Every rule comes from a real rejection or a real failed upload, rewritten withou
 - [How it works](#how-it-works)
 - [Privacy](#privacy)
 - [Roadmap](#roadmap)
+
+## Use it with Claude Code
+
+Install the plugin. It adds a skill that makes Claude run the scan whenever you're about to
+submit, get rejected, add permissions or a paywall, or hit an Xcode Cloud failure:
+
+```
+/plugin marketplace add tel0955850213/review-ios-app
+/plugin install review-ios-app@review-ios-app
+```
+
+Or install only the skill with the CLI:
+
+```bash
+review-ios-app install-skill   # writes ~/.claude/skills/review-ios-app/SKILL.md
+```
+
+Then just ask: *"I'm submitting to the App Store tomorrow. Anything Apple will reject?"*
+Claude scans the project, explains each finding with its Guideline, fixes the mechanical ones
+(usage descriptions, privacy manifest, restore button, paywall links, ci_scripts), and asks before
+product or legal decisions (Sign in with Apple, account deletion, export compliance, secrets).
 
 ## Quick Start
 
@@ -169,7 +191,7 @@ No network access. No telemetry. Your code never leaves your machine.
 
 - `--asc`: store-side checks through the App Store Connect API (support URL, screenshot sizes,
   age-rating questions, IAP promo images, subscription Terms link)
-- Agent skill for Claude Code / Codex (`review-ios-app install-skill`)
+- Codex skill
 - GitHub Action
 - Homebrew tap
 - Wall of Apps: apps that passed review after a clean scan

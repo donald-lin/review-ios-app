@@ -19,6 +19,9 @@ go build -o review-ios-app ./cmd/review-ios-app
 - `internal/report` — text, JSON, SARIF.
 - `cmd/review-ios-app` — flags, config, exit codes.
 - `testdata/fixtures` — tiny fictional projects.
+- `skills/review-ios-app/SKILL.md` — the Claude Code skill (embedded in the binary for
+  `install-skill`; `.claude-plugin/` makes the repo a plugin marketplace). Update it when rules
+  change; `go test ./skills` fails if it names a rule that doesn't exist.
 
 ## Adding a rule
 
