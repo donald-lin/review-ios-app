@@ -3,10 +3,13 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/tel0955850213/review-ios-app/internal/testutil"
+	"github.com/tel0955850213/review-ios-app/skills"
 )
 
 func runCLI(args ...string) (int, string, string) {
@@ -102,5 +105,28 @@ func TestRulesAndExplain(t *testing.T) {
 	}
 	if code, out, _ := runCLI("version"); code != 0 || !strings.Contains(out, "review-ios-app") {
 		t.Fatalf("version: code=%d out=%s", code, out)
+	}
+}
+
+func TestInstallSkillToDir(t *testing.T) {
+	dir := t.TempDir()
+	code, out, _ := runCLI("install-skill", "--dir", dir)
+	if code != 0 || !strings.Contains(out, dir) {
+		t.Fatalf("code=%d out=%s", code, out)
+	}
+	b, err := os.ReadFile(filepath.Join(dir, "SKILL.md"))
+	if err != nil || !bytes.Equal(b, skills.ReviewIOSApp) {
+		t.Fatalf("SKILL.md not installed: %v", err)
+	}
+}
+
+func TestInstallSkillDefaultsToClaudeSkillsDir(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	if code, _, errOut := runCLI("install-skill"); code != 0 {
+		t.Fatalf("code=%d err=%s", code, errOut)
+	}
+	if _, err := os.Stat(filepath.Join(home, ".claude", "skills", "review-ios-app", "SKILL.md")); err != nil {
+		t.Fatal(err)
 	}
 }

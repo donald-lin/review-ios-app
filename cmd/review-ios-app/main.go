@@ -16,6 +16,7 @@ import (
 	"github.com/tel0955850213/review-ios-app/internal/project"
 	"github.com/tel0955850213/review-ios-app/internal/report"
 	"github.com/tel0955850213/review-ios-app/internal/rules"
+	"github.com/tel0955850213/review-ios-app/skills"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".
@@ -27,6 +28,7 @@ Usage:
   review-ios-app [flags] [path]   scan a project (default ".")
   review-ios-app rules            list all rules
   review-ios-app explain RULE     explain a rule and how to fix it
+  review-ios-app install-skill    install the Claude Code skill (~/.claude/skills)
   review-ios-app version
 
 Flags:
@@ -50,6 +52,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		case "version":
 			fmt.Fprintf(stdout, "review-ios-app %s\n", version)
 			return 0
+		case "install-skill":
+			return installSkill(args[1:], stdout, stderr)
 		case "check":
 			args = args[1:]
 		}
@@ -243,4 +247,33 @@ func useColor(w io.Writer, noColor bool) bool {
 	}
 	st, err := f.Stat()
 	return err == nil && st.Mode()&os.ModeCharDevice != 0
+}
+
+// installSkill writes the embedded SKILL.md into a Claude Code skills folder.
+func installSkill(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("install-skill", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	dir := fs.String("dir", "", "target folder (default ~/.claude/skills/review-ios-app)")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if *dir == "" {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			fmt.Fprintf(stderr, "error: %v\n", err)
+			return 2
+		}
+		*dir = filepath.Join(home, ".claude", "skills", "review-ios-app")
+	}
+	if err := os.MkdirAll(*dir, 0o755); err != nil {
+		fmt.Fprintf(stderr, "error: %v\n", err)
+		return 2
+	}
+	target := filepath.Join(*dir, "SKILL.md")
+	if err := os.WriteFile(target, skills.ReviewIOSApp, 0o644); err != nil {
+		fmt.Fprintf(stderr, "error: %v\n", err)
+		return 2
+	}
+	fmt.Fprintf(stdout, "Installed the review-ios-app skill at %s\nRestart Claude Code (or start a new session) to load it.\n", target)
+	return 0
 }
