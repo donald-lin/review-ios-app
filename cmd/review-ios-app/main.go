@@ -12,11 +12,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/tel0955850213/review-ios-app/internal/config"
-	"github.com/tel0955850213/review-ios-app/internal/project"
-	"github.com/tel0955850213/review-ios-app/internal/report"
-	"github.com/tel0955850213/review-ios-app/internal/rules"
-	"github.com/tel0955850213/review-ios-app/skills"
+	"github.com/donald-lin/review-ios-app/internal/config"
+	"github.com/donald-lin/review-ios-app/internal/project"
+	"github.com/donald-lin/review-ios-app/internal/report"
+	"github.com/donald-lin/review-ios-app/internal/rules"
+	"github.com/donald-lin/review-ios-app/skills"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".

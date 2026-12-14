@@ -1,9 +1,9 @@
 # review-ios-app
 
 <p align="center">
-  <a href="https://github.com/tel0955850213/review-ios-app/releases/latest"><img src="https://img.shields.io/github/v/release/tel0955850213/review-ios-app?style=for-the-badge&color=blue" alt="Latest Release"></a>
-  <a href="https://github.com/tel0955850213/review-ios-app/stargazers"><img src="https://img.shields.io/github/stars/tel0955850213/review-ios-app?style=for-the-badge" alt="GitHub Stars"></a>
-  <img src="https://img.shields.io/github/go-mod/go-version/tel0955850213/review-ios-app?style=for-the-badge&logo=go" alt="Go version">
+  <a href="https://github.com/donald-lin/review-ios-app/releases/latest"><img src="https://img.shields.io/github/v/release/donald-lin/review-ios-app?style=for-the-badge&color=blue" alt="Latest Release"></a>
+  <a href="https://github.com/donald-lin/review-ios-app/stargazers"><img src="https://img.shields.io/github/stars/donald-lin/review-ios-app?style=for-the-badge" alt="GitHub Stars"></a>
+  <img src="https://img.shields.io/github/go-mod/go-version/donald-lin/review-ios-app?style=for-the-badge&logo=go" alt="Go version">
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License">
 </p>
 
@@ -53,7 +53,7 @@ Install the plugin. It adds a skill that makes Claude run the scan whenever you'
 submit, get rejected, add permissions or a paywall, or hit an Xcode Cloud failure:
 
 ```
-/plugin marketplace add tel0955850213/review-ios-app
+/plugin marketplace add donald-lin/review-ios-app
 /plugin install review-ios-app@review-ios-app
 ```
 
@@ -74,7 +74,7 @@ product or legal decisions (Sign in with Apple, account deletion, export complia
 
 ```bash
 # Go 1.24+
-go install github.com/tel0955850213/review-ios-app/cmd/review-ios-app@latest
+go install github.com/donald-lin/review-ios-app/cmd/review-ios-app@latest
 
 # Homebrew (coming with the first release)
 # brew install review-ios-app/tap/review-ios-app
@@ -153,7 +153,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with: { go-version: stable }
-      - run: go install github.com/tel0955850213/review-ios-app/cmd/review-ios-app@latest
+      - run: go install github.com/donald-lin/review-ios-app/cmd/review-ios-app@latest
       - run: review-ios-app --format sarif . > review-ios-app.sarif || true
       - uses: github/codeql-action/upload-sarif@v3
         with: { sarif_file: review-ios-app.sarif }

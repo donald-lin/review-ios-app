@@ -3,8 +3,8 @@ package rules
 import (
 	"testing"
 
-	"github.com/tel0955850213/review-ios-app/internal/project"
-	"github.com/tel0955850213/review-ios-app/internal/testutil"
+	"github.com/donald-lin/review-ios-app/internal/project"
+	"github.com/donald-lin/review-ios-app/internal/testutil"
 )
 
 func loadAt(t *testing.T, dir string) *project.Project {

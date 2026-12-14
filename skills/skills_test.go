@@ -6,7 +6,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/tel0955850213/review-ios-app/internal/rules"
+	"github.com/donald-lin/review-ios-app/internal/rules"
 )
 
 func TestEmbeddedSkillFrontmatter(t *testing.T) {

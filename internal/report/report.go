@@ -7,7 +7,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/tel0955850213/review-ios-app/internal/rules"
+	"github.com/donald-lin/review-ios-app/internal/rules"
 )
 
 // Result is everything a report needs.
@@ -150,7 +150,7 @@ func SARIF(w io.Writer, r Result) error {
 		"runs": []map[string]any{{
 			"tool": map[string]any{"driver": map[string]any{
 				"name": "review-ios-app", "version": r.Version,
-				"informationUri": "https://github.com/tel0955850213/review-ios-app", "rules": driverRules,
+				"informationUri": "https://github.com/donald-lin/review-ios-app", "rules": driverRules,
 			}},
 			"results": results,
 		}},

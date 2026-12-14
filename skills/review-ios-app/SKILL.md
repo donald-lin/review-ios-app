@@ -17,7 +17,7 @@ you report results, because a user who reads "no issues found" as "approved" wil
 ## 1. Make sure the CLI is installed
 
 ```bash
-command -v review-ios-app || go install github.com/tel0955850213/review-ios-app/cmd/review-ios-app@latest
+command -v review-ios-app || go install github.com/donald-lin/review-ios-app/cmd/review-ios-app@latest
 ```
 
 `go install` puts the binary in `$(go env GOPATH)/bin`; call it by that full path if it is not on
@@ -91,7 +91,7 @@ ignore_paths: ["Demo/**"]
 ```
 
 One-off: `--skip RIA040,RIA041` or `--only RIA010`. Clear false positives are worth reporting at
-https://github.com/tel0955850213/review-ios-app/issues.
+https://github.com/donald-lin/review-ios-app/issues.
 
 ## Xcode Cloud checks
 

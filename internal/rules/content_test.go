@@ -3,7 +3,7 @@ package rules
 import (
 	"testing"
 
-	"github.com/tel0955850213/review-ios-app/internal/testutil"
+	"github.com/donald-lin/review-ios-app/internal/testutil"
 )
 
 func TestRIA030DismissiblePrompt(t *testing.T) {
