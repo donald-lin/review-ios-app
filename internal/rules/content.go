@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/tel0955850213/review-ios-app/internal/project"
+	"github.com/donald-lin/review-ios-app/internal/project"
 )
 
 var (

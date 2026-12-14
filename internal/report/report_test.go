@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tel0955850213/review-ios-app/internal/rules"
+	"github.com/donald-lin/review-ios-app/internal/rules"
 )
 
 func sample() Result {

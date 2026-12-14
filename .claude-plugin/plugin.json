@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "author": {
     "name": "review-ios-app contributors",
-    "url": "https://github.com/tel0955850213/review-ios-app"
+    "url": "https://github.com/donald-lin/review-ios-app"
   },
-  "homepage": "https://github.com/tel0955850213/review-ios-app",
-  "repository": "https://github.com/tel0955850213/review-ios-app",
+  "homepage": "https://github.com/donald-lin/review-ios-app",
+  "repository": "https://github.com/donald-lin/review-ios-app",
   "license": "MIT",
   "keywords": ["ios", "app-store", "app-review", "testflight", "xcode-cloud", "react-native", "expo", "flutter", "swiftui"]
 }

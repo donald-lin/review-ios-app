@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tel0955850213/review-ios-app/internal/testutil"
-	"github.com/tel0955850213/review-ios-app/skills"
+	"github.com/donald-lin/review-ios-app/internal/testutil"
+	"github.com/donald-lin/review-ios-app/skills"
 )
 
 func runCLI(args ...string) (int, string, string) {

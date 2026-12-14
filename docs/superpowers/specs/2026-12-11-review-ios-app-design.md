@@ -188,4 +188,4 @@ report writers have golden-file tests; an end-to-end test runs the binary on fix
 ## Left to the builder
 
 Exact regexes and thresholds, the full capability→usage-key map, SARIF field mapping,
-fixture contents, colors. Module path: `github.com/tel0955850213/review-ios-app`.
+fixture contents, colors. Module path: `github.com/donald-lin/review-ios-app`.
